@@ -12,3 +12,10 @@
 
 # Modify default IP
 #sed -i 's/192.168.1.1/192.168.50.5/g' package/base-files/files/bin/config_generate
+
+# Add RouteLink router plugin (routelinkd + luci-app-routelink)
+git clone --depth=1 https://github.com/tsix2019/RouteLink.git /tmp/RouteLink
+rm -rf package/routelinkd package/luci-app-routelink
+cp -a /tmp/RouteLink/openwrt/routelinkd package/
+cp -a /tmp/RouteLink/openwrt/luci-app-routelink package/
+rm -rf /tmp/RouteLink
