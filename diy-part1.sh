@@ -15,3 +15,5 @@
 
 # Add a feed source
 echo 'src-git passwall2 https://github.com/Openwrt-Passwall/openwrt-passwall2.git' >>feeds.conf.default
+git clone --depth=1 https://github.com/tsix2019/RouteLink.git /tmp/RouteLink &&
+cp -r /tmp/RouteLink/openwrt/{routelinkd,luci-app-routelink} package/

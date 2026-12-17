@@ -12,3 +12,9 @@
 
 # Modify default IP
 #sed -i 's/192.168.1.1/192.168.50.5/g' package/base-files/files/bin/config_generate
+mkdir -p files/etc/uci-defaults
+cat > files/etc/uci-defaults/zzzz-routelink <<'EOF'
+/etc/init.d/nlbwmon disable
+[ "$(uci -q get 'firewall.@defaults[0].flow_offloading')" = 3 ] && uci set 'firewall.@defaults[0].flow_offloading=0'
+uci set 'firewall.@defaults[0].flow_offloading_hw=0'
+EOF
