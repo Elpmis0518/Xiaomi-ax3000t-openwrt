@@ -16,6 +16,5 @@
 # Add a feed source
 echo 'src-git passwall2 https://github.com/Openwrt-Passwall/openwrt-passwall2.git' >>feeds.conf.default
 set -e
-echo 'src-git nikki https://github.com/nikkinikki-org/OpenWrt-nikki.git;main' >> feeds.conf.default
 git clone --depth=1 https://github.com/tsix2019/RouteLink.git /tmp/RouteLink
 cp -r /tmp/RouteLink/openwrt/{routelinkd,luci-app-routelink} package/
